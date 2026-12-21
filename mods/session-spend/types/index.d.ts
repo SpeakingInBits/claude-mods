@@ -20,9 +20,8 @@ export type Workspace = {
   isDetached: boolean
 }
 
-/** Spend in every other session, and the running session's share of today. */
+/** Today's spend in every other session and in the running one. */
 export type AllTime = {
-  othersTotal: number
   othersToday: number
   othersSessions: number
   /** The day `othersToday` counts, `YYYY-MM-DD`. */

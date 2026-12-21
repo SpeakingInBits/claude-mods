@@ -144,7 +144,6 @@ async function refreshAllTime($: EngineInterface) {
   const others = othersOf(await loadMerged($), id, now)
   const ownToday = ownLedger?.id === id ? (ownLedger.days[dayKey(now)] ?? 0) : 0
   const next: AllTime = {
-    othersTotal: others.total,
     othersToday: others.today,
     othersSessions: others.sessions,
     date: others.date,
@@ -535,10 +534,7 @@ export const register: Register = (on, options) => {
     const all = await read($, allTime)
     if (all !== null) {
       const isSameDay = all.date === dayKey(data.now)
-      data.allTime = {
-        total: all.othersTotal + data.total,
-        today: (isSameDay ? all.othersToday : 0) + all.ownToday,
-      }
+      data.today = (isSameDay ? all.othersToday : 0) + all.ownToday
     }
 
     return e.surface === 'terminal'

@@ -31,8 +31,8 @@ export type CardData = {
   cache?: CacheView
   /** The repository and branch the session works in. */
   workspace?: Workspace | 'none'
-  /** Every session's spend with this one's, and today's. */
-  allTime?: { total: number; today: number }
+  /** Today's spend in every session, this one included. */
+  today?: number
   /** Opens the spending breakdown by conversation. */
   onBreakdown?: () => void
 }
@@ -158,12 +158,10 @@ export const drawTerminal = (ui: ElementTable<'terminal'>, d: CardData) => {
           </Text>
           <Text dimColor> API spend this session</Text>
         </Text>
-        {(d.allTime || d.onBreakdown) && (
+        {(d.today !== undefined || d.onBreakdown) && (
           <Box flexDirection="row" gap={1} flexWrap="wrap" alignItems="center">
-            {d.allTime && (
-              <Text dimColor>
-                All sessions {usd(d.allTime.total)} · today {usd(d.allTime.today)}
-              </Text>
+            {d.today !== undefined && (
+              <Text dimColor>Today {usd(d.today)} across sessions</Text>
             )}
             {d.onBreakdown && (
               <Button
@@ -265,12 +263,10 @@ export const drawDesktop = (
           </Text>
           <Text dimColor> API spend this session</Text>
         </Text>
-        {(d.allTime || d.onBreakdown) && (
+        {(d.today !== undefined || d.onBreakdown) && (
           <Box flexDirection="row" gap={1} flexWrap="wrap" alignItems="center">
-            {d.allTime && (
-              <Text dimColor>
-                All sessions {usd(d.allTime.total)} · today {usd(d.allTime.today)}
-              </Text>
+            {d.today !== undefined && (
+              <Text dimColor>Today {usd(d.today)} across sessions</Text>
             )}
             {d.onBreakdown && (
               <Button
