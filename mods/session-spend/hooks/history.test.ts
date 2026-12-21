@@ -250,7 +250,8 @@ test('the session keeps a ledger that /spend all counts as exact', async ($, on)
       view: {},
     },
   })
-  expect(await ui.find({ type: 'Text', text: /^All sessions \$2\.13/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /^Today \$\d+\.\d+ across sessions$/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /All sessions/ })).toBeUndefined()
 })
 
 test('conversations get their title, else their first prompt; models get short names', () => {

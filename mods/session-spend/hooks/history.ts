@@ -297,7 +297,6 @@ export const othersOf = (all: MergedSpend[], ownId: string, now: number) => {
   const others = all.filter(s => s.id !== ownId)
   const today = dayKey(now)
   return {
-    total: others.reduce((a, s) => a + s.usd, 0),
     today: others.reduce((a, s) => a + (s.days[today] ?? 0), 0),
     sessions: others.length,
     date: today,

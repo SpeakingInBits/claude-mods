@@ -22,7 +22,7 @@ The spend figure is the same estimate `/cost` reports, at list price or at your 
 
 ### Spend across sessions
 
-`/spend all` adds up every session, and the card shows an "All sessions" line. Its **Breakdown** button (or `/spend conversations`) opens a dialog listing each conversation by title with its project, models and cost, sorted by cost or by date; Esc closes it. Two sources feed these:
+`/spend all` adds up every session, and the card shows today's spend across sessions. Its **Breakdown** button (or `/spend conversations`) opens a dialog listing each conversation by title with its project, models and cost, sorted by cost or by date; Esc closes it. Two sources feed these:
 
 - **The ledger:** each session the mod runs in records its own spend, the same figure `/cost` reports, in `~/.claude/session-spend/ledger/`.
 - **Transcripts:** the mod prices the transcripts Claude Code saves under `~/.claude/projects/` at list price, so sessions from before the mod was installed count too. It reads them when a session starts, at most every 6 hours, re-reading only transcripts that changed. `/spend import` reads them all again. The results are kept in `~/.claude/session-spend/history/`, so the totals outlive Claude Code's cleanup of old transcripts.
